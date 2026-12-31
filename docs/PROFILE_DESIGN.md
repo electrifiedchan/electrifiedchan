@@ -8,7 +8,7 @@ The projects section directly embeds `assets/record-rack.svg` below the table: a
 
 The introduction reads **Hi, I'm Chandan**. Its local SVG opens on the complete line, so the heading is never blank on first paint, holds it for 2.7 seconds, then deletes and retypes it character by character in a 7.5-second loop. Explicit character positions and the cursor use the same 20-pixel grid. The cursor remains visible while typing/deleting and blinks only while paused. A `<picture>` element picks dark text (`intro-typing.svg`) or light text (`intro-typing-dark.svg`) by GitHub theme, rather than a color-scheme query inside the SVG, which would follow the operating system. Reduced motion shows the full text with no cursor animation. The heading's image includes the complete introduction as alt text.
 
-The solar system stays full-size at 832 pixels wide in the skills section. Its CH sun has a moving surface and circular corona. Its seven planets are tools used in the featured projects, grouped by meaning: Python, PyTorch, OpenCV and MediaPipe orbit inside the asteroid belt on cyan-tinted rings (AI / ML), and FastAPI, Next.js and LiveKit orbit outside it on violet-tinted rings (apps). The legend uses the same two groups. Python orbits three times per 21.6-second loop, PyTorch and OpenCV twice, the rest once. Far-side planets are drawn before the sun, so they pass behind it. The asteroid belt uses `Random(11)`, jittered positions, two shades, and small rock silhouettes. The comet enters and leaves beyond the frame during phase .30–.62 with a ramped trail and a softly twinkling four-point glare. The glare uses eight integer cycles per loop. Planet sizes and highlights provide depth cues. These visuals are decorative, not repository statistics.
+The solar system stays full-size at 832 pixels wide in the skills section. Its CH sun has a moving surface and circular corona. Its seven planets are tools used in the featured projects, drawn as the real planets in order: Python, PyTorch, OpenCV and MediaPipe are Mercury, Venus, Earth and Mars inside the asteroid belt (AI / ML, cyan-tinted rings), and FastAPI, Next.js and LiveKit are Jupiter, Saturn and Uranus outside it (apps, violet-tinted rings). The legend uses the same two groups. Orbital speeds follow Kepler's third law (T² ∝ a³) exactly: with whole revolutions per 43.2-second loop (10, 7, 5, 4, 3, 2, 1 from Mercury outward), each orbit's size is rx = 186 n^(-2/3), so inner planets move faster both in angle and in pixels per frame. All orbits share one tilted plane. Far-side planets are drawn before the sun, so they pass behind it. Earth, Jupiter and Saturn have dotted moons. The asteroid belt uses `Random(11)`, jittered positions, two shades, and small rock silhouettes. The comet enters and leaves beyond the frame during phase .30–.62 with a ramped trail and a softly twinkling four-point glare. The glare uses eight integer cycles per loop. Planet sizes and highlights provide depth cues. These visuals are decorative, not repository statistics.
 
 The README uses repository-hosted images, so its appearance does not depend on a badge or animation service. Every scene has a `<picture>` element that selects its matching `*-static.png` for browsers that support the reduced-motion media preference; GIFs are the default. The sunset cover also has a dark-mode source: dark themes get `sunset-cover-night.gif` (or its static PNG with reduced motion), and light themes get the warm `sunset-cover.gif`.
 
@@ -49,13 +49,13 @@ All frames were decoded and compared with fresh RGB renders using Pillow 12.3.0.
 | --- | ---: | --- | ---: | ---: | ---: |
 | Sunset (light) | 120 | 4 / 128 | 294.93 | 7.00 | 4 |
 | Sunset (dark) | 120 | 4 / 128 | 294.94 | 6.70 | 5 |
-| Solar system | 180 | 4 / 128 | 751.93 | 10.33 | 4 |
+| Solar system | 360 | 4 / 128 | 1237.39 | 9.93 | 4 |
 | Reef | 240 | 16 / 192 | 2031.69 | 23.67 | 6 |
 
 | Scene | Last → first changed px | Median consecutive changed px | Consecutive range |
 | --- | ---: | ---: | --- |
 | Sunset (light and dark) | 1,040 | 2,556 | 928–5,276 |
-| Solar system | 8,076 | 7,004 | 6,216–13,132 |
+| Solar system | 6,852 | 5,352 | 3,960–11,264 |
 | Reef | 20,328 | 15,448 | 4,912–20,900 |
 
 Every seam is within its consecutive-frame range; every GIF is below 2 MiB. The reef has 16.31 KiB of remaining budget. All periodic motion uses integer cycle counts, and source renders at the loop endpoints are pixel-identical. Static PNGs match frame zero of the RGB render. Recheck measurements after any future artwork edit.

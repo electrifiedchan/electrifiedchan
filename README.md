@@ -54,7 +54,7 @@ My projects bring together **AI, practical backend logic, and clean interfaces**
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/solar-system-static.png" />
-    <img src="./assets/solar-system.gif" width="832" alt="My tech universe: the CH monogram on a glowing, animated sun. AI and ML tools (Python, PyTorch, OpenCV, MediaPipe) orbit inside an asteroid belt, and app frameworks (FastAPI, Next.js, LiveKit) orbit outside it" />
+    <img src="./assets/solar-system.gif" width="832" alt="My tech universe: the CH monogram on a glowing sun, with tools drawn as the real planets and orbiting at Kepler speeds. Python, PyTorch, OpenCV and MediaPipe are Mercury, Venus, Earth and Mars inside the asteroid belt; FastAPI, Next.js and LiveKit are Jupiter, Saturn and Uranus outside it, with dotted moons around Earth, Jupiter and Saturn" />
   </picture>
 </p>
 

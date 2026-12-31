@@ -19,8 +19,8 @@ from PIL import Image, ImageDraw, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 WIDTH, HEIGHT, SCALE = 416, 190, 2
-FRAMES, FRAME_MS = 180, 120
-CENTER = (208, 102)
+FRAMES, FRAME_MS = 360, 120  # 43.2 s: long enough for Kepler speeds with whole revolutions
+CENTER = (208, 98)
 BACKGROUND = (11, 17, 34)  # #0b1122, the record rack's background
 FRAME_LINE = (44, 53, 85)  # #2c3555, the record rack's frame line
 FONT = {
@@ -45,21 +45,64 @@ GROUPS = {
     "ai": ("AI / ML", (22, 190, 206), (24, 56, 72)),
     "app": ("APPS", (157, 130, 240), (46, 40, 84)),
 }
-# name, group, orbital radii, planet size, palette, revolutions per seamless loop, phase.
-# AI/ML tools orbit inside the asteroid belt; app frameworks orbit outside it.
-# Every planet is a tool used in a featured project. These are creative stack symbols,
-# not usage percentages or live metrics.
+
+# Physics. All orbits share one plane, tilted toward the viewer, so every ellipse has the
+# same ry/rx ratio. Speeds follow Kepler's third law (T^2 is proportional to a^3). A planet
+# making n whole revolutions per loop (whole, so the GIF loops seamlessly) sits at
+# a = OUTER_RX * n^(-2/3), where the outermost planet makes one revolution per loop.
+# Inner planets therefore move faster, both in angle and in pixels per frame.
+TILT = 0.36  # ry / rx: the sine of a viewing elevation of about 21 degrees
+TILT_DEPTH = math.sqrt(1 - TILT * TILT)
+OUTER_RX = 186
+
+
+def kepler_rx(revolutions: float) -> float:
+    return OUTER_RX * revolutions ** (-2 / 3)
+
+
+# name, group, look, revolutions per loop, radius in source pixels, starting angle.
+# Each tool is drawn as the real planet in the same position from the sun: the AI/ML tools
+# are the four rocky planets inside the asteroid belt, the app frameworks the giants outside it.
+# Sizes are not to scale. These are creative stack symbols, not usage percentages or metrics.
 WORLDS = [
-    ("PYTHON", "ai", 44, 24, 5, ((247, 204, 104), (175, 115, 53), (255, 235, 169)), 3, 0.45),
-    ("PYTORCH", "ai", 64, 30, 6, ((238, 96, 62), (150, 48, 40), (255, 170, 130)), 2, 3.10),
-    ("OPENCV", "ai", 84, 36, 5, ((120, 214, 120), (48, 120, 78), (196, 250, 180)), 2, 5.30),
-    ("MEDIAPIPE", "ai", 104, 42, 6, ((60, 200, 220), (28, 108, 140), (170, 240, 248)), 1, 1.70),
-    ("FASTAPI", "app", 144, 53, 6, ((175, 148, 241), (96, 71, 154), (224, 199, 255)), 1, 5.65),
-    ("NEXT.JS", "app", 164, 58, 6, ((206, 214, 236), (108, 118, 152), (250, 252, 255)), 1, 2.40),
-    ("LIVEKIT", "app", 184, 64, 7, ((240, 120, 150), (150, 60, 96), (255, 190, 210)), 1, 4.20),
+    ("PYTHON", "ai", "mercury", 10, 3, 0.45),
+    ("PYTORCH", "ai", "venus", 7, 4, 3.10),
+    ("OPENCV", "ai", "earth", 5, 4, 5.30),
+    ("MEDIAPIPE", "ai", "mars", 4, 3, 1.70),
+    ("FASTAPI", "app", "jupiter", 3, 7, 5.65),
+    ("NEXT.JS", "app", "saturn", 2, 6, 2.40),
+    ("LIVEKIT", "app", "uranus", 1, 5, 4.20),
 ]
-RINGED, MOONED = "FASTAPI", "LIVEKIT"
-BELT = (124, 47)  # between the AI/ML and app orbits
+# The belt sits between Mars and Jupiter. Each rock also obeys Kepler: rocks inside the
+# belt's middle make 4 revolutions per loop and rocks outside it make 3, so the belt shears.
+BELT_RX = 80.5
+
+# Four shades per surface, from night side to sunlit highlight. The night shade stays
+# above the background so a planet's dark side is still visible.
+SURFACES = {
+    "rock": ((70, 66, 70), (124, 118, 116), (170, 162, 154), (212, 206, 196)),
+    "venus": ((96, 82, 58), (170, 146, 98), (222, 200, 146), (246, 230, 188)),
+    "ocean": ((24, 42, 88), (38, 82, 166), (64, 130, 222), (128, 184, 250)),
+    "mars": ((86, 42, 34), (148, 68, 46), (204, 102, 64), (238, 148, 102)),
+    "cream": ((104, 92, 76), (186, 166, 132), (230, 212, 178), (250, 238, 212)),
+    "tan": ((96, 74, 56), (166, 124, 88), (212, 166, 118), (238, 198, 150)),
+    "brown": ((76, 54, 42), (136, 90, 62), (184, 122, 82), (214, 158, 110)),
+    "spot": ((104, 48, 40), (168, 74, 56), (212, 102, 74), (240, 138, 102)),
+    "saturn": ((108, 94, 66), (182, 160, 110), (226, 204, 148), (246, 230, 184)),
+    "uranus": ((50, 96, 108), (96, 166, 180), (146, 212, 222), (194, 240, 246)),
+}
+# Rotations per loop, for planets whose surface features visibly turn.
+SPIN = {"mercury": 0, "venus": 0, "earth": 0, "mars": 0, "jupiter": 12, "saturn": 10, "uranus": 0}
+# Dotted moons: distance from the planet, orbits per loop, colour, dot size.
+MOONS = {
+    "earth": ((7, 15, (204, 208, 220), 2),),
+    "jupiter": ((10, 24, (238, 222, 168), 1), (12, 12, (216, 208, 192), 1),
+                (14, 6, (192, 178, 160), 1), (17, 3, (164, 154, 144), 1)),  # Io, Europa, Ganymede, Callisto
+    "saturn": ((15, 4, (228, 198, 132), 1),),  # Titan
+}
+LEGEND_CHIP = {"mercury": "rock", "venus": "venus", "earth": "ocean", "mars": "mars",
+               "jupiter": "tan", "saturn": "saturn", "uranus": "uranus"}
+
 ICON_URLS = {
     "stack-ai.svg": "https://skillicons.dev/icons?i=python,pytorch,opencv,sklearn&perline=4",
     "stack-backend.svg": "https://skillicons.dev/icons?i=fastapi,flask,nodejs,sqlite,supabase,mongodb&perline=6",
@@ -77,43 +120,81 @@ def text(draw: ImageDraw.ImageDraw, value: str, x: int, y: int, color, scale: in
         x += 4 * scale
 
 
-def planet(draw: ImageDraw.ImageDraw, x: int, y: int, radius: int, colors, ringed: bool) -> None:
-    base, shadow, light = colors
-    if ringed:
-        draw.ellipse((x - radius - 6, y - 3, x + radius + 6, y + 3), outline=light)
-    draw.ellipse((x - radius - 1, y - radius - 1, x + radius + 1, y + radius + 1), fill=(8, 12, 26))
-    draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=shadow)
-    draw.ellipse((x - radius, y - radius, x + radius - 2, y + radius - 2), fill=base)
-    draw.line((x - radius + 2, y - 2, x + radius - 3, y - 2), fill=light)
-    draw.point((x - 2, y - radius + 1), fill=light)
-    draw.line((x + 1, y + 2, x + radius - 1, y + 2), fill=shadow)
-    if ringed:
-        draw.arc((x - radius - 6, y - 3, x + radius + 6, y + 3), 0, 180, fill=light)
+# The four small rocky planets are only a few pixels across, so they stay plain: one colour,
+# a soft shadow and a highlight. Surface detail is kept for the giants, where it shows.
+PLAIN = {"mercury": "rock", "venus": "venus", "earth": "ocean", "mars": "mars"}
+
+
+def plain_body(draw: ImageDraw.ImageDraw, look: str, x: int, y: int, r: int) -> None:
+    _night, shadow, base, light = SURFACES[PLAIN[look]]
+    draw.ellipse((x - r - 1, y - r - 1, x + r + 1, y + r + 1), fill=(8, 12, 26))
+    draw.ellipse((x - r, y - r, x + r, y + r), fill=shadow)
+    draw.ellipse((x - r, y - r, x + r - 1, y + r - 1), fill=base)
+    draw.point((x - 1, y - r + 1), fill=light)
+
+
+def surface(look: str, u: float, v: float, w: float, spin: float):
+    """Surface shades and a darkening step for one point (u right, v down, w toward viewer)."""
+    lon = math.atan2(u, w) + spin
+    if look == "jupiter":
+        if abs(v - .32) < .2 and abs(math.atan2(math.sin(lon), math.cos(lon))) < .45:
+            return SURFACES["spot"], 0
+        bands = ("tan", "cream", "brown", "cream", "tan", "cream", "brown")
+        return SURFACES[bands[max(0, min(6, int((v + 1) / 2 * 7)))]], 0
+    if look == "saturn":
+        return SURFACES["saturn"], 1 if -.3 < v < -.1 or .25 < v < .38 else 0
+    return SURFACES["uranus"], 1 if abs(v) < .12 else 0
+
+
+def body(draw: ImageDraw.ImageDraw, look: str, x: int, y: int, r: int, light, spin: float) -> None:
+    """A lit pixel sphere for the giants: the hemisphere facing the sun is brighter."""
+    lx, ly, lz = light
+    for py in range(-r, r + 1):
+        for px in range(-r, r + 1):
+            if px * px + py * py > r * r + r:
+                continue
+            u, v = px / (r + .5), py / (r + .5)
+            w = math.sqrt(max(0.0, 1 - u * u - v * v))
+            lit = u * lx + v * ly + w * lz
+            level = 1 if lit < .3 else 2 if lit < .75 else 3
+            shades, darker = surface(look, u, v, w, spin)
+            draw.point((x + px, y + py), fill=shades[max(1, level - darker)])
+
+
+def saturn_ring(draw: ImageDraw.ImageDraw, x: int, y: int, r: int, front: bool) -> None:
+    # Two bright bands with a dark gap between them, like the Cassini division.
+    for scale, color in ((2.1, (150, 136, 104)), (1.8, (206, 190, 146)), (1.55, (176, 160, 120))):
+        rx, ry = r * scale, r * scale * .34
+        bbox = (round(x - rx), round(y - ry), round(x + rx), round(y + ry))
+        draw.arc(bbox, 0, 180, fill=color) if front else draw.arc(bbox, 180, 360, fill=color)
 
 
 BAYER4 = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
+_NEBULA: list = []
 
 
 def nebula(draw: ImageDraw.ImageDraw) -> None:
     """Faint violet and pink haze in two corners, echoing the dark-mode banner.
 
     A soft falloff with gentle low-frequency wobble, ordered-dithered into two shades
-    just above the background, so it reads as haze rather than texture. Static: it adds
-    nothing to frame-to-frame change.
+    just above the background, so it reads as haze rather than texture. Static, so it is
+    computed once and adds nothing to frame-to-frame change.
     """
-    for (cx, cy, rx, ry, faint, glow) in ((70, 50, 96, 30, (17, 21, 44), (23, 24, 54)),
-                                          (352, 150, 100, 28, (19, 20, 43), (27, 23, 54))):
-        for y in range(max(21, cy - ry), min(HEIGHT - 17, cy + ry)):
-            for x in range(max(1, cx - rx), min(WIDTH - 1, cx + rx)):
-                d = math.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)
-                wobble = .18 * math.sin(x * .045 + y * .11) + .12 * math.cos(x * .021 - y * .07)
-                density = max(0, 1 - d + wobble)
-                level = density * 16
-                threshold = BAYER4[y % 4][x % 4]
-                if level > threshold + 6:
-                    draw.point((x, y), fill=glow)
-                elif level > threshold:
-                    draw.point((x, y), fill=faint)
+    if not _NEBULA:
+        for (cx, cy, rx, ry, faint, glow) in ((70, 50, 96, 30, (17, 21, 44), (23, 24, 54)),
+                                              (352, 150, 100, 28, (19, 20, 43), (27, 23, 54))):
+            for y in range(max(21, cy - ry), min(HEIGHT - 17, cy + ry)):
+                for x in range(max(1, cx - rx), min(WIDTH - 1, cx + rx)):
+                    d = math.sqrt(((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2)
+                    wobble = .18 * math.sin(x * .045 + y * .11) + .12 * math.cos(x * .021 - y * .07)
+                    level = max(0, 1 - d + wobble) * 16
+                    threshold = BAYER4[y % 4][x % 4]
+                    if level > threshold + 6:
+                        _NEBULA.append((x, y, glow))
+                    elif level > threshold:
+                        _NEBULA.append((x, y, faint))
+    for x, y, color in _NEBULA:
+        draw.point((x, y), fill=color)
 
 
 def scene(logo: Image.Image, frame: int) -> Image.Image:
@@ -126,7 +207,7 @@ def scene(logo: Image.Image, frame: int) -> Image.Image:
     randomizer = random.Random(73)
     for index in range(100):
         x, y = randomizer.randrange(10, WIDTH - 10), randomizer.randrange(25, HEIGHT - 20)
-        brightness = (math.sin(phase * math.tau * (1 + index % 3) + index * 1.71) + 1) / 2
+        brightness = (math.sin(phase * math.tau * (1 + index % 3) * 2 + index * 1.71) + 1) / 2
         color = (45, 58, 96) if brightness < .75 else (117, 130, 173)
         draw.point((x, y), fill=color)
         if index % 19 == 0:
@@ -134,18 +215,18 @@ def scene(logo: Image.Image, frame: int) -> Image.Image:
             draw.line((x, y - 1, x, y + 1), fill=color)
 
     cx, cy = CENTER
-    for _, group, rx, ry, *_ in WORLDS:
-        draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), outline=GROUPS[group][2])
+    for _, group, _look, revolutions, *_ in WORLDS:
+        rx = kepler_rx(revolutions)
+        draw.ellipse((round(cx - rx), round(cy - rx * TILT), round(cx + rx), round(cy + rx * TILT)), outline=GROUPS[group][2])
 
-    # The belt separates the AI/ML orbits from the app orbits. Fixed irregularity makes
-    # its one-revolution motion visible.
     belt_random = random.Random(11)
-    for index in range(48):
-        angle = index * math.tau / 48 + belt_random.uniform(-.06, .06) + phase * math.tau
-        rx = BELT[0] * (1 + belt_random.uniform(-.04, .04))
-        ry = BELT[1] * (1 + belt_random.uniform(-.04, .04))
+    for index in range(56):
+        jitter = belt_random.uniform(-.06, .06)
+        rx = BELT_RX * (1 + belt_random.uniform(-.025, .025))
+        revolutions = 4 if rx < BELT_RX else 3
+        angle = index * math.tau / 56 + jitter + phase * math.tau * revolutions
         color = belt_random.choice(((54, 55, 82), (88, 90, 124)))
-        x, y = round(cx + rx * math.cos(angle)), round(cy + ry * math.sin(angle))
+        x, y = round(cx + rx * math.cos(angle)), round(cy + rx * TILT * math.sin(angle))
         if index % 3 == 0:
             draw.polygon(((x - 2, y), (x - 1, y - 1), (x + 1, y - 1), (x + 2, y), (x + 1, y + 1), (x - 1, y + 1)), fill=color)
             draw.point((x, y - 1), fill=(88, 90, 124))
@@ -154,15 +235,15 @@ def scene(logo: Image.Image, frame: int) -> Image.Image:
         else:
             draw.point((x, y), fill=color)
 
-    # Enter and leave beyond the frame; ease the trail in and out at each end.
-    if .30 < phase < .62:
-        travel = (phase - .30) / .32
+    # A comet crosses once per loop, entering and leaving beyond the frame.
+    if .30 < phase < .46:
+        travel = (phase - .30) / .16
         x, y = round(-18 + travel * (WIDTH + 36)), round(31 + travel * 17)
         trail_length = round(17 * min(1, travel / .15, (1 - travel) / .15))
         for step in range(trail_length, -1, -1):
             draw.point((x - step, y - step // 4), fill=(60 + (17 - step) * 8, 90 + (17 - step) * 7, 133 + (17 - step) * 5))
-        # A gently breathing four-point glare, with eight whole cycles per loop.
-        twinkle = (math.sin(phase * math.tau * 8) + 1) / 2
+        # A gently breathing four-point glare, with sixteen whole cycles per loop.
+        twinkle = (math.sin(phase * math.tau * 16) + 1) / 2
         arm = 2 + round(twinkle * 2)
         draw.line((x - arm - 1, y, x + arm + 1, y), fill=(84, 109, 148))
         draw.line((x, y - arm - 1, x, y + arm + 1), fill=(84, 109, 148))
@@ -170,42 +251,50 @@ def scene(logo: Image.Image, frame: int) -> Image.Image:
                       (x, y + arm), (x - 1, y + 1), (x - arm, y), (x - 1, y - 1)), fill=(255, 245, 205))
         draw.point((x, y), fill=(255, 255, 241))
 
-    # Planets on the far half of their orbit pass behind the sun; near-half planets pass in front.
+    # Place each planet on its Kepler orbit. Far-half planets pass behind the sun.
     far, near = [], []
-    for name, _group, rx, ry, radius, colors, revolutions, offset in WORLDS:
+    for index, (_, _group, look, revolutions, radius, offset) in enumerate(WORLDS):
+        rx = kepler_rx(revolutions)
         angle = phase * math.tau * revolutions + offset
         depth = math.sin(angle)
         if depth > .6:
             radius += 1
         elif depth < -.6:
-            radius = max(3, radius - 1)
-        if depth < 0:
-            base, shadow, light = colors
-            light = tuple(round(channel * .85 + background * .15) for channel, background in zip(light, BACKGROUND))
-            colors = (base, shadow, light)
-        x, y = round(cx + rx * math.cos(angle)), round(cy + ry * math.sin(angle))
-        (far if depth < 0 else near).append((y, x, radius, colors, name))
+            radius = max(2, radius - 1)
+        x, y = round(cx + rx * math.cos(angle)), round(cy + rx * TILT * depth)
+        # Unit vector from the planet toward the sun, in screen space (y down, z toward viewer).
+        light = (-math.cos(angle), -depth * TILT, -depth * TILT_DEPTH)
+        (far if depth < 0 else near).append((y, index, x, look, radius, light))
 
     def paint(bodies):
-        for y, x, radius, colors, name in sorted(bodies):
-            if name == MOONED:
-                # A small moon, six orbits per loop, hidden behind the planet on its far side.
-                moon_angle = phase * math.tau * 6
-                mx, my = round(x + (radius + 5) * math.cos(moon_angle)), round(y + 3 * math.sin(moon_angle))
-                moon_behind = math.sin(moon_angle) < 0
-                if moon_behind:
-                    draw.rectangle((mx - 1, my - 1, mx, my), fill=(150, 158, 190))
-                planet(draw, x, y, radius, colors, False)
-                if not moon_behind:
-                    draw.rectangle((mx - 1, my - 1, mx, my), fill=(220, 226, 245))
+        for y, _index, x, look, radius, light in sorted(bodies):
+            spin = phase * math.tau * SPIN[look]
+            moons = []
+            for number, (distance, cycles, color, size) in enumerate(MOONS.get(look, ())):
+                moon_angle = phase * math.tau * cycles + number * 1.7
+                mx = round(x + distance * math.cos(moon_angle))
+                my = round(y + distance * TILT * math.sin(moon_angle))
+                moons.append((math.sin(moon_angle) < 0, mx, my, color, size))
+            for behind, mx, my, color, size in moons:
+                if behind:
+                    draw.rectangle((mx, my, mx + size - 1, my + size - 1), fill=tuple(c * 3 // 4 for c in color))
+            if look == "saturn":
+                saturn_ring(draw, x, y, radius, front=False)
+            if look in PLAIN:
+                plain_body(draw, look, x, y, radius)
             else:
-                planet(draw, x, y, radius, colors, name == RINGED)
+                body(draw, look, x, y, radius, light, spin)
+            if look == "saturn":
+                saturn_ring(draw, x, y, radius, front=True)
+            for behind, mx, my, color, size in moons:
+                if not behind:
+                    draw.rectangle((mx, my, mx + size - 1, my + size - 1), fill=color)
 
     paint(far)
 
     # A filled star with convection and a soft circular corona. No pointed rays
     # or orbiting sparks: the CH mark sits on the sun rather than in a black hole.
-    pulse = (math.sin(phase * math.tau * 6) + 1) / 2
+    pulse = (math.sin(phase * math.tau * 12) + 1) / 2
     for radius, base in ((28, (20, 21, 38)), (25, (35, 27, 38)), (23, (61, 35, 31)), (21, (125, 60, 31))):
         color = tuple(round(channel + pulse * (8 if index == 0 else 3)) for index, channel in enumerate(base))
         draw.ellipse((cx - radius, cy - radius, cx + radius, cy + radius), fill=color)
@@ -214,7 +303,7 @@ def scene(logo: Image.Image, frame: int) -> Image.Image:
         for dx in range(-19, 20):
             if dx * dx + dy * dy <= 19 * 19:
                 radial = 1 - math.sqrt(dx * dx + dy * dy) / 19
-                convection = math.sin(dx * .52 + phase * math.tau * 4) * math.cos(dy * .65 - phase * math.tau * 6)
+                convection = math.sin(dx * .52 + phase * math.tau * 8) * math.cos(dy * .65 - phase * math.tau * 12)
                 level = max(0, min(4, round(1 + radial * 2 + convection * .85)))
                 draw.point((cx + dx, cy + dy), fill=sun_colors[level])
     image.paste((137, 61, 28), (cx - 13, cy - 13), logo)
@@ -232,7 +321,7 @@ def scene(logo: Image.Image, frame: int) -> Image.Image:
     runs = []
     for key in ("ai", "app"):
         label, label_color, _ring = GROUPS[key]
-        items = [(name, colors[0]) for name, group, _rx, _ry, _r, colors, *_ in WORLDS if group == key]
+        items = [(name, SURFACES[LEGEND_CHIP[look]][2]) for name, group, look, *_ in WORLDS if group == key]
         runs.append((label, label_color, items))
     widths = [len(label) * 4 + 7 + sum(7 + len(name) * 4 + 9 for name, _ in items) - 9 for label, _, items in runs]
     x = (WIDTH - (sum(widths) + 16)) // 2

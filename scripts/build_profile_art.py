@@ -19,7 +19,7 @@ from PIL import Image, ImageDraw, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets"
 WIDTH, HEIGHT, SCALE = 416, 190, 2
-FRAMES, FRAME_MS = 360, 120  # 43.2 s: long enough for Kepler speeds with whole revolutions
+FRAMES, FRAME_MS = 360, 140  # 50.4 s loop: whole revolutions for Kepler speeds, calm 140 ms frames
 CENTER = (208, 98)
 BACKGROUND = (11, 17, 34)  # #0b1122, the record rack's background
 FRAME_LINE = (44, 53, 85)  # #2c3555, the record rack's frame line

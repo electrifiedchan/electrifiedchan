@@ -6,11 +6,11 @@ The reading order is a wide sunset-lake cover, the centered typing introduction 
 
 The projects section directly embeds `assets/record-rack.svg` below the table: a hand plays records for G.U.A.R.D., Shiksha AI, Standing vs Walking, and SupplyChain-Router, and the display types an introduction for each one. The SVG shows no metrics. Its CSS handles reduced-motion viewing. The earlier aquarium and its fish legend have been replaced; reef build notes and measurements below describe archived artwork.
 
-The introduction reads **Hi, I'm Chandan**. Its local SVG opens on the complete line, so the heading is never blank on first paint, holds it for 2.7 seconds, then deletes and retypes it character by character in a 7.5-second loop. Explicit character positions and the cursor use the same 20-pixel grid. The cursor remains visible while typing/deleting and blinks only while paused. Text colors adapt to light/dark mode; reduced motion shows the full text with no cursor animation. The heading's image includes the complete introduction as alt text.
+The introduction reads **Hi, I'm Chandan**. Its local SVG opens on the complete line, so the heading is never blank on first paint, holds it for 2.7 seconds, then deletes and retypes it character by character in a 7.5-second loop. Explicit character positions and the cursor use the same 20-pixel grid. The cursor remains visible while typing/deleting and blinks only while paused. A `<picture>` element picks dark text (`intro-typing.svg`) or light text (`intro-typing-dark.svg`) by GitHub theme, rather than a color-scheme query inside the SVG, which would follow the operating system. Reduced motion shows the full text with no cursor animation. The heading's image includes the complete introduction as alt text.
 
 The solar system stays full-size at 832 pixels wide in the skills section. Its CH sun has a moving surface and circular corona. Python and TypeScript, the two innermost planets, orbit twice per 21.6-second loop; the outer four orbit once. The asteroid belt uses `Random(11)`, jittered positions, two shades, and small rock silhouettes. The comet enters and leaves beyond the frame during phase .30–.62 with a ramped trail and a softly twinkling four-point glare. The glare uses eight integer cycles per loop. Planet sizes and highlights provide depth cues. These visuals are decorative, not repository statistics.
 
-The README uses repository-hosted images, so its appearance does not depend on a badge or animation service. Every scene has a `<picture>` element that selects its matching `*-static.png` for browsers that support the reduced-motion media preference; GIFs are the default.
+The README uses repository-hosted images, so its appearance does not depend on a badge or animation service. Every scene has a `<picture>` element that selects its matching `*-static.png` for browsers that support the reduced-motion media preference; GIFs are the default. The sunset cover also has a dark-mode source: dark themes get `sunset-cover-night.gif` (or its static PNG with reduced motion), and light themes get the warm `sunset-cover.gif`.
 
 The CH mark is rendered into the solar scene from `assets/avatar-source.png`; that PNG remains a required input. The unused standalone logo GIF, still PNG, and generator have been removed. The account's sidebar avatar is a separate GitHub setting.
 
@@ -47,13 +47,14 @@ All frames were decoded and compared with fresh RGB renders using Pillow 12.3.0.
 
 | Scene | Frames | Palette samples / colors | GIF KiB | PNG KiB | p99.9 palette error |
 | --- | ---: | --- | ---: | ---: | ---: |
-| Sunset | 120 | 4 / 128 | 271.19 | 6.95 | 4 |
+| Sunset (light) | 120 | 4 / 128 | 294.93 | 7.00 | 4 |
+| Sunset (dark) | 120 | 4 / 128 | 294.94 | 6.70 | 5 |
 | Solar system | 180 | 4 / 128 | 692.47 | 8.28 | 4 |
 | Reef | 240 | 16 / 192 | 2031.69 | 23.67 | 6 |
 
 | Scene | Last → first changed px | Median consecutive changed px | Consecutive range |
 | --- | ---: | ---: | --- |
-| Sunset | 1,040 | 2,216 | 700–4,876 |
+| Sunset (light and dark) | 1,040 | 2,556 | 928–5,276 |
 | Solar system | 5,716 | 6,176 | 5,540–7,200 |
 | Reef | 20,328 | 15,448 | 4,912–20,900 |
 

@@ -1,13 +1,18 @@
 <!-- Original pixel scenes. References and build instructions: docs/PROFILE_DESIGN.md -->
 <p align="center">
   <picture>
+    <source media="(prefers-color-scheme: dark) and (prefers-reduced-motion: reduce)" srcset="./assets/sunset-cover-night-static.png" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/sunset-cover-night.gif" />
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/sunset-cover-static.png" />
-    <img src="./assets/sunset-cover.gif" width="832" alt="A wide pixel-art sunset over a lake, with drifting orange clouds, a golden sun and warm glare, shimmering reflections, swaying reeds, and three birds crossing the sky" />
+    <img src="./assets/sunset-cover.gif" width="832" alt="A slim pixel-art lake at sunset, shown as a neon night scene in dark mode, with a glowing sun, drifting clouds, sliding lens-flare rings, shimmering reflections, swaying reeds, and three birds crossing the sky" />
   </picture>
 </p>
 
 <h1 align="center">
-  <img src="./assets/intro-typing.svg" width="600" alt="Hi, I'm Chandan" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/intro-typing-dark.svg" />
+    <img src="./assets/intro-typing.svg" width="600" alt="Hi, I'm Chandan" />
+  </picture>
 </h1>
 
 <p align="center">

@@ -2,7 +2,7 @@
 
 ## Typing introduction
 
-`intro-typing.svg` shows **Hi, I'm Chandan** in a 7.5-second loop. It opens on the completed line and holds it for 2.7 seconds, then deletes and retypes it. The text, reveal boundary, and cursor share a fixed 20-pixel character grid. The cursor stays visible during typing/deletion and blinks only during the pause. The SVG adapts to light/dark mode, shows the complete line for reduced motion, and uses no external service.
+`intro-typing.svg` shows **Hi, I'm Chandan** in a 7.5-second loop. It opens on the completed line and holds it for 2.7 seconds, then deletes and retypes it. The text, reveal boundary, and cursor share a fixed 20-pixel character grid. The cursor stays visible during typing/deletion and blinks only during the pause. There are two copies: `intro-typing.svg` has dark text for light themes and `intro-typing-dark.svg` has light text for dark themes. The README's `<picture>` element picks one by GitHub theme; a color-scheme query inside the SVG would follow the operating system instead, which leaves pale text on GitHub's light theme when the computer is in dark mode. Both show the complete line for reduced motion and use no external service.
 
 ## Record rack
 
@@ -14,7 +14,8 @@ Each GIF has a matching `<name>-static.png` for reduced-motion viewing. These ra
 
 | Asset | Dimensions | Frames | Loop | Palette samples / colors | GIF KiB | Static PNG KiB |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
-| `sunset-cover.gif` | 832 × 192 | 120 | 14.4 s | 4 / 128 | 271.19 | 6.95 |
+| `sunset-cover.gif` (light mode) | 832 × 192 | 120 | 14.4 s | 4 / 128 | 294.93 | 7.00 |
+| `sunset-cover-night.gif` (dark mode) | 832 × 192 | 120 | 14.4 s | 4 / 128 | 294.94 | 6.70 |
 | `solar-system.gif` | 832 × 380 | 180 | 21.6 s | 4 / 128 | 692.47 | 8.28 |
 | `project-aquarium.gif` | 832 × 416 | 240 | 28.8 s | 16 / 192 | 2031.69 | 23.67 |
 
@@ -22,7 +23,9 @@ Sizes use 1 KiB = 1024 bytes. All GIFs fit the 2 MiB / 2048 KiB per-file budget;
 
 ### Sunset cover
 
-Orange clouds with depth-dependent drift, six-cycle reflection ripples, five-cycle opposing gaps, three-cycle reeds, a two-cycle corona pulse, warm glare, and a three-bird flock. The birds cross once per loop and flap at 30 cycles per loop.
+Orange clouds with depth-dependent drift, six-cycle reflection ripples, five-cycle opposing gaps, three-cycle reeds, a two-cycle corona pulse, warm glare, and a three-bird flock. The birds cross once per loop and flap at 30 cycles per loop. Three lens-flare rings slide together along the axis from the sun (two sweeps per loop), each growing by a pixel and twinkling on its own beat.
+
+`sunset-cover-night.gif` is the same scene recoloured for dark mode with a luminance gradient map onto the record rack's navy, violet, pink, amber and neon-yellow palette (`night()` in `scripts/sunset_scene.py`). The README's `<picture>` element shows it when the viewer uses a dark theme.
 
 ### Solar-system skills scene
 

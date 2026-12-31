@@ -13,6 +13,42 @@ COVER_FRAMES = 120
 # that keeps the sun, clouds, birds, shoreline and the top of the reflection.
 CROP_TOP, CROP_ROWS = 24, 96
 
+# Night-neon recolour for dark mode: a luminance gradient map onto the record rack's
+# palette (#0b1122 navy, #f2a541 amber, #ffd23f neon yellow, #fff6cf). The warm
+# original is the light-mode banner.
+NIGHT_STOPS = (
+    (0.00, (6, 9, 20)),
+    (0.22, (11, 17, 34)),
+    (0.28, (21, 28, 53)),
+    (0.42, (24, 30, 64)),
+    (0.55, (50, 44, 106)),
+    (0.66, (96, 62, 150)),
+    (0.76, (200, 98, 160)),
+    (0.84, (242, 165, 65)),
+    (0.90, (255, 210, 63)),
+    (1.00, (255, 246, 207)),
+)
+
+
+def _night_lut(channel):
+    table = []
+    for value in range(256):
+        t = value / 255
+        for (t0, c0), (t1, c1) in zip(NIGHT_STOPS, NIGHT_STOPS[1:]):
+            if t <= t1:
+                k = (t - t0) / (t1 - t0)
+                table.append(round(c0[channel] + (c1[channel] - c0[channel]) * k))
+                break
+    return table
+
+
+NIGHT_LUTS = tuple(_night_lut(channel) for channel in range(3))
+
+
+def night(image):
+    luminance = image.convert('L')
+    return Image.merge('RGB', [luminance.point(NIGHT_LUTS[channel]) for channel in range(3)])
+
 
 def mix(a, b, t):
     return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
@@ -44,7 +80,7 @@ def cloud(width, height, seed, colors):
     return sprite
 
 
-def sunset(frame):
+def sunset(frame, night_palette=False):
     phase = (frame % COVER_FRAMES) / COVER_FRAMES
     image = Image.new('RGB', (WIDTH, HEIGHT))
     d = ImageDraw.Draw(image)
@@ -110,10 +146,20 @@ def sunset(frame):
         shift = round(math.sin(phase * math.tau + index) * 4)
         d.line((x + shift, y, x + shift + 7 + index % 8, y), fill=(247, 178, 91))
 
-    # A restrained lens-glare accent, kept in the same warm pixel palette.
-    for x, y, radius in ((251, 72, 3), (268, 89, 5)):
-        color = mix((249, 160, 81), (255, 225, 154), .55 + glow * .25)
-        d.ellipse((x - radius, y - radius, x + radius, y + radius), outline=color)
+    # Lens-flare ghosts on the axis from the sun. Like a real flare they slide together
+    # (two sweeps per loop), so their spacing never changes and the lowest one stays above
+    # the treeline; each also breathes by a pixel and twinkles on its own beat.
+    # Integer cycles per loop keep the GIF seamless.
+    drift = math.sin(phase * math.tau * 2)
+    for index, (along, radius, cycles) in enumerate(((0.9, 3, 2), (1.3, 5, 3), (1.58, 2, 4))):
+        t = along + drift * .12
+        x, y = round(sx + 37 * t), round(sy + 24 * t)
+        r = radius + round((math.sin(phase * math.tau * (cycles + 1) + index) + 1) / 2)
+        twinkle = (math.sin(phase * math.tau * (cycles * 2) + index * 1.7) + 1) / 2
+        color = mix((249, 160, 81), (255, 232, 160), .35 + twinkle * .6)
+        d.ellipse((x - r, y - r, x + r, y + r), outline=color)
+        if index == 1 and twinkle > .7:
+            d.point((x - r + 2, y - r + 2), fill=(255, 246, 207))
     glint = round(3 + glow * 3)
     d.line((sx - glint, 116, sx + glint, 116), fill=(255, 241, 174))
     d.line((sx, 115, sx, 117), fill=(255, 241, 174))
@@ -145,4 +191,6 @@ def sunset(frame):
         wing_y = y if flap_up else y + 2
         d.line((x - 3, wing_y, x, y + 1, x + 3, wing_y), fill=ink)
     banner = image.crop((0, CROP_TOP, WIDTH, CROP_TOP + CROP_ROWS))
+    if night_palette:
+        banner = night(banner)
     return banner.resize((WIDTH * SCALE, CROP_ROWS * SCALE), Image.Resampling.NEAREST)

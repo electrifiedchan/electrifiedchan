@@ -2,6 +2,8 @@
   <title id="title">Hi, I'm Chandan</title>
   <desc id="desc">A gently repeating typewriter introduction that starts on the complete line. Reduced-motion viewers see the complete line.</desc>
   <style>
+    /* Light-theme copy: dark text. intro-typing-dark.svg is the dark-theme copy; the README's
+       picture element picks between them by GitHub theme, so no color-scheme query here. */
     text { fill: #1f2328; }
     .typing-window { animation: typing 7.5s steps(15, end) infinite; }
     .cursor { fill: #d99045; animation: travel 7.5s steps(15, end) infinite, pause-blink 7.5s step-end infinite; }
@@ -25,7 +27,6 @@
       32% { opacity: 0; }
       36%, 100% { opacity: 1; }
     }
-    @media (prefers-color-scheme: dark) { text { fill: #e6edf3; } }
     @media (prefers-reduced-motion: reduce) {
       .typing-window { animation: none; width: 300px; }
       .cursor { display: none; }

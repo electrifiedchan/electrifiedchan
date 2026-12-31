@@ -2,11 +2,11 @@
 
 ## Direction
 
-The reading order is a wide sunset-lake cover, centered typing introduction and social badges, four featured projects in a **three-column table**, a full-width solar system in **Tech stack**, tech-logo tiles, contact, and the supplied animated record rack at the bottom. Additional projects fold into a details section.
+The reading order is a wide sunset-lake cover, the centered typing introduction with a degree and availability line, resume, LinkedIn and email badges, four featured projects in a **three-column table** with demo links, the supplied animated record rack, a full-width solar system in **Tech stack**, tech-logo tiles, and a closing hiring call to action. Additional projects fold into a details section above the record rack.
 
-The footer directly embeds `assets/record-rack.svg`: a hand plays records for G.U.A.R.D., Shiksha AI, Standing vs Walking, and SupplyChain-Router, and the display types an introduction for each one. The SVG shows no metrics. Its CSS handles reduced-motion viewing. The earlier aquarium and its fish legend have been replaced; reef build notes and measurements below describe archived artwork.
+The projects section directly embeds `assets/record-rack.svg` below the table: a hand plays records for G.U.A.R.D., Shiksha AI, Standing vs Walking, and SupplyChain-Router, and the display types an introduction for each one. The SVG shows no metrics. Its CSS handles reduced-motion viewing. The earlier aquarium and its fish legend have been replaced; reef build notes and measurements below describe archived artwork.
 
-The introduction reads **Hey, I am electrifiedchan**. Its local SVG types character by character in a 7.5-second loop and holds the complete line for 2.7 seconds. Explicit character positions and the cursor use the same 20-pixel grid. The cursor remains visible while typing/deleting and blinks only while paused. Text colors adapt to light/dark mode; reduced motion shows the full text with no cursor animation. The heading's image includes the complete introduction as alt text.
+The introduction reads **Hi, I'm Chandan**. Its local SVG opens on the complete line, so the heading is never blank on first paint, holds it for 2.7 seconds, then deletes and retypes it character by character in a 7.5-second loop. Explicit character positions and the cursor use the same 20-pixel grid. The cursor remains visible while typing/deleting and blinks only while paused. Text colors adapt to light/dark mode; reduced motion shows the full text with no cursor animation. The heading's image includes the complete introduction as alt text.
 
 The solar system stays full-size at 832 pixels wide in the skills section. Its CH sun has a moving surface and circular corona. Python and TypeScript, the two innermost planets, orbit twice per 21.6-second loop; the outer four orbit once. The asteroid belt uses `Random(11)`, jittered positions, two shades, and small rock silhouettes. The comet enters and leaves beyond the frame during phase .30–.62 with a ramped trail and a softly twinkling four-point glare. The glare uses eight integer cycles per loop. Planet sizes and highlights provide depth cues. These visuals are decorative, not repository statistics.
 
@@ -76,7 +76,7 @@ Reviewed on 8 November 2026 using the projects' own documentation.
 | [Platane/snk](https://github.com/Platane/snk) | An animated snake that follows your real contribution graph. Supports SVG, GIF, and theme palettes. | A playful footer option. Requires generation and publication of your own graph, usually through GitHub Actions. |
 | [Capsule Render](https://github.com/kyechan99/capsule-render) | Configurable SVG headers, waves, gradients, and text animation. | Useful for a banner-led redesign. The custom logo already provides a stronger personal signature here. |
 
-**Current composition:** the sunset establishes the mood at the top; the solar system illustrates the skills; the record rack presents the projects at the bottom. Static social badges, tech logos, and readable project columns separate the scenes.
+**Current composition:** the sunset establishes the mood at the top; the record rack presents the projects right after their table; the solar system illustrates the skills. Static social badges, tech logos, and readable project columns separate the scenes.
 
 GitHub READMEs support images and a limited set of HTML elements. Treat animations as image assets rather than JavaScript widgets or page-level CSS. Lottie/interactive canvas effects need to be exported to a suitable image format before embedding.
 

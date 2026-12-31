@@ -2,15 +2,15 @@
 
 ## Typing introduction
 
-`intro-typing.svg` types **Hey, I am electrifiedchan** in a 7.5-second loop and holds the completed line for 2.7 seconds. The text, reveal boundary, and cursor share a fixed 20-pixel character grid. The cursor stays visible during typing/deletion and blinks only during the pause. The SVG adapts to light/dark mode, shows the complete line for reduced motion, and uses no external service.
+`intro-typing.svg` shows **Hi, I'm Chandan** in a 7.5-second loop. It opens on the completed line and holds it for 2.7 seconds, then deletes and retypes it. The text, reveal boundary, and cursor share a fixed 20-pixel character grid. The cursor stays visible during typing/deletion and blinks only during the pause. The SVG adapts to light/dark mode, shows the complete line for reduced motion, and uses no external service.
 
-## Record-rack footer
+## Record rack
 
-`record-rack.svg` is the supplied 832 × 500 animated turntable illustration used at the bottom of the README. A hand plays records for G.U.A.R.D., Shiksha AI, Standing vs Walking (labelled STAND VS WALK), and SupplyChain-Router (labelled SC-ROUTER) in a 72-second sequence, with a typed introduction for each project. Its own reduced-motion styles show a static presentation. The SVG is used directly.
+`record-rack.svg` is the supplied 832 × 500 animated turntable illustration shown below the README's featured-projects table. A hand plays records for G.U.A.R.D., Shiksha AI, Standing vs Walking (labelled STAND VS WALK), and SupplyChain-Router (labelled SC-ROUTER) in a 72-second sequence, with a typed introduction for each project. Its own reduced-motion styles show a static presentation. The SVG is used directly.
 
 ## Raster scene assets
 
-Each GIF has a matching `<name>-static.png` for reduced-motion viewing. These raster scenes use **120 ms per frame**, two-times nearest-neighbor enlargement, and integer animation cycles. The reef assets below are archived; the README footer now displays the record rack.
+Each GIF has a matching `<name>-static.png` for reduced-motion viewing. These raster scenes use **120 ms per frame**, two-times nearest-neighbor enlargement, and integer animation cycles. The reef assets below are archived; the README now displays the record rack instead.
 
 | Asset | Dimensions | Frames | Loop | Palette samples / colors | GIF KiB | Static PNG KiB |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
@@ -58,7 +58,7 @@ The normal build reuses local avatar and icon inputs. `--refresh-icons` is an op
 
 ## Social and technology icons
 
-- `linkedin.svg`, `github.svg`, `email.svg` — local branded social buttons.
+- `resume.svg`, `linkedin.svg`, `email.svg` — local branded buttons used in the README. The resume icon is Lucide's `file-text` (ISC license). `github.svg` is kept but no longer used.
 - `stack-web.svg`, `stack-data.svg` — locally cached technology-logo strips.
 - Social paths: [Simple Icons v11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0), distributed under [CC0](https://github.com/simple-icons/simple-icons/blob/11.15.0/LICENSE.md).
 - `icon-rocket.svg`, `icon-wrench.svg` — section heading icons, drawn from [Lucide](https://lucide.dev) (ISC license).

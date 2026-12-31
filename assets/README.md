@@ -6,7 +6,7 @@
 
 ## Record-rack footer
 
-`record-rack.svg` is the supplied 832 × 500 animated turntable illustration used at the bottom of the README. A hand plays four project records in a 72-second sequence, with a typed introduction for each project. Its own reduced-motion styles show a static presentation. The SVG is used directly.
+`record-rack.svg` is the supplied 832 × 500 animated turntable illustration used at the bottom of the README. A hand plays records for G.U.A.R.D., Shiksha AI, Standing vs Walking (labelled STAND VS WALK), and SupplyChain-Router (labelled SC-ROUTER) in a 72-second sequence, with a typed introduction for each project. Its own reduced-motion styles show a static presentation. The SVG is used directly.
 
 ## Raster scene assets
 
@@ -29,6 +29,8 @@ Orange clouds with depth-dependent drift, six-cycle reflection ripples, five-cyc
 The CH mark is rendered from the checked-in `avatar-source.png`, which remains a required build input. The two innermost planets complete two revolutions per loop (10.8 seconds each); the outer four complete one (21.6 seconds). An irregular, seeded asteroid belt rotates once per loop. The comet has a gently twinkling four-point glare, completing eight sparkle cycles per loop, and a growing/shrinking trail. Near/far planets change size and highlight tint. Sun convection uses four/six cycles, the corona uses six, and stars use one/two/three. The scene title is drawn at scale 2.
 
 ### Project reef (archived)
+
+The reef's fish and legend show the earlier project lineup and have not been regenerated.
 
 | Project | Fish | Fin cycles per loop |
 | --- | --- | ---: |

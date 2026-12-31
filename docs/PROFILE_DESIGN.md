@@ -4,7 +4,7 @@
 
 The reading order is a wide sunset-lake cover, centered typing introduction and social badges, four featured projects in a **three-column table**, a full-width solar system in **Tech stack**, tech-logo tiles, contact, and the supplied animated record rack at the bottom. Additional projects fold into a details section.
 
-The footer directly embeds `assets/record-rack.svg`: a hand plays the four project records and the display types an introduction for each one. Its CSS handles reduced-motion viewing. The earlier aquarium and its fish legend have been replaced; reef build notes and measurements below describe archived artwork.
+The footer directly embeds `assets/record-rack.svg`: a hand plays records for G.U.A.R.D., Shiksha AI, Standing vs Walking, and SupplyChain-Router, and the display types an introduction for each one. The SVG shows no metrics. Its CSS handles reduced-motion viewing. The earlier aquarium and its fish legend have been replaced; reef build notes and measurements below describe archived artwork.
 
 The introduction reads **Hey, I am electrifiedchan**. Its local SVG types character by character in a 7.5-second loop and holds the complete line for 2.7 seconds. Explicit character positions and the cursor use the same 20-pixel grid. The cursor remains visible while typing/deleting and blinks only while paused. Text colors adapt to light/dark mode; reduced motion shows the full text with no cursor animation. The heading's image includes the complete introduction as alt text.
 
@@ -89,12 +89,12 @@ GitHub READMEs support images and a limited set of HTML elements. Treat animatio
 
 ## Project selection
 
-Descriptions were checked against the current public project READMEs, rather than relying only on repository descriptions, which can lag behind development. The order is an editorial recommendation based on current work and variety, not a popularity ranking.
+The four featured projects match the current resumes, and their descriptions use only the claims stated there. The order is an editorial recommendation based on current work and variety, not a popularity ranking.
 
-1. **[G.U.A.R.D.](https://github.com/electrifiedchan/guard-edge-ai-proctoring)** — recent applied-AI work combining interview coaching, computer vision, and a full-stack interface. The current README describes a coach, while the repository name and short description still mention proctoring. The profile avoids claiming that every component operates offline.
-2. **[GitReal](https://github.com/electrifiedchan/Git_real)** — AI resume verification against actual code. Corrects the old profile description that called it a version-control implementation.
-3. **[TeamTruth](https://github.com/electrifiedchan/TeamTruth)** — AI memory and contradiction detection for team updates. Explicitly labeled an MVP; the profile does not describe planned GitHub webhook integration as an existing feature.
-4. **[ExamHub](https://github.com/electrifiedchan/exam-hub-seating-system)** — a concrete data-processing and allocation application that balances the AI projects.
+1. **[G.U.A.R.D.](https://github.com/electrifiedchan/guard-ai-interview-coach)** — AI interview coach with resume-aware practice rounds, on-device gaze and phone-use tracking, and session replay. The profile avoids claiming that every component operates offline.
+2. **[Shiksha AI](https://github.com/electrifiedchan/murf_falcon)** — multilingual voice tutor that checks words and grammar, remembers learners who agree, and hands off to a maths agent. Built with LiveKit, Deepgram, and Murf Falcon; the repository is named `murf_falcon`.
+3. **[Standing vs Walking](https://github.com/electrifiedchan/standing-walking-classifier)** — labels every person in a video as standing or walking with YOLO26-pose and ByteTrack, and caught a dataset shortcut that fooled six models. The profile quotes no accuracy figures.
+4. **[SupplyChain-Router](https://github.com/electrifiedchan/SupplyChain-Router)** — routes disaster-relief cargo by helicopter. Python checks capacity and hazmat rules first, so the LLM (Llama 3.3 70B) only picks from legal moves.
 
 The expandable section keeps two additional projects discoverable:
 

@@ -2,7 +2,7 @@
 
 ## Interactive project CD player
 
-A retro deck with four draggable project CDs: G.U.A.R.D., GitReal, TeamTruth, and ExamHub.
+A retro deck with four draggable project CDs: G.U.A.R.D., Shiksha AI, Standing vs Walking, and SupplyChain-Router.
 
 - Drop a disc onto the deck to load its short introduction, tech stack, and repository link.
 - Animate disc insertion, spinning, and ejection.

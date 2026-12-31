@@ -21,16 +21,16 @@
   <a href="mailto:chandankushal1520@gmail.com"><img src="./assets/email.svg" width="98" height="34" alt="Send me an email" /></a>
 </p>
 
-I'm a Computer Science student specializing in Data Science. My projects bring together **AI, practical backend logic, and clean interfaces** — from interview coaching to exam logistics.
+I'm a Computer Science student specializing in Data Science. My projects bring together **AI, practical backend logic, and clean interfaces** — from interview coaching to disaster-relief routing.
 
 ## <img src="./assets/icon-rocket.svg" width="24" height="24" alt="" /> Featured projects
 
 | Project | What it does | Stack |
 | :--- | :--- | :--- |
-| **[G.U.A.R.D.](https://github.com/electrifiedchan/guard-edge-ai-proctoring)**<br /><sub>Vision AI</sub> | Resume-aware interviews, gaze analysis, and session replay. | `Next.js` `FastAPI` `MediaPipe` |
-| **[GitReal](https://github.com/electrifiedchan/Git_real)**<br /><sub>Developer tools</sub> | Resume checks against GitHub code, plus voice interviews. | `Next.js` `FastAPI` `Gemini` |
-| **[TeamTruth](https://github.com/electrifiedchan/TeamTruth)**<br /><sub>AI memory · MVP</sub> | AI memory that flags contradictions in team updates. | `React` `Node.js` `Groq` |
-| **[ExamHub](https://github.com/electrifiedchan/exam-hub-seating-system)**<br /><sub>Automation</sub> | CSV-to-seating plans, seat lookup, and attendance sheets. | `React` `Flask` `Pandas` |
+| **[G.U.A.R.D.](https://github.com/electrifiedchan/guard-ai-interview-coach)**<br /><sub>Vision AI</sub> | AI interview coach: resume-aware practice rounds, on-device gaze and phone-use tracking, and session replay. | `Next.js` `FastAPI` `MediaPipe` |
+| **[Shiksha AI](https://github.com/electrifiedchan/murf_falcon)**<br /><sub>Voice AI</sub> | Multilingual voice tutor that checks words and grammar, remembers learners who agree, and hands off to a maths agent. | `LiveKit` `Deepgram` `Murf Falcon` |
+| **[Standing vs Walking](https://github.com/electrifiedchan/standing-walking-classifier)**<br /><sub>Computer vision</sub> | Labels every person in a video as standing or walking, and caught a dataset shortcut that fooled six models. | `YOLO26-pose` `ByteTrack` `PyTorch` |
+| **[SupplyChain-Router](https://github.com/electrifiedchan/SupplyChain-Router)**<br /><sub>AI agents</sub> | Routes disaster-relief cargo by helicopter. Python checks capacity and hazmat rules first, so the LLM only picks from legal moves. | `Python` `Pydantic` `Llama 3.3 70B` |
 
 <details>
   <summary><b>More builds — mobile &amp; academic tools</b></summary>
@@ -68,5 +68,5 @@ I'm a Computer Science student specializing in Data Science. My projects bring t
 </p>
 
 <p align="center">
-  <img src="./assets/record-rack.svg" width="832" alt="A hand plays records for G.U.A.R.D., GitReal, TeamTruth, and ExamHub on a retro turntable while each project's introduction appears on the display." />
+  <img src="./assets/record-rack.svg" width="832" alt="A hand plays records for G.U.A.R.D., Shiksha AI, Standing vs Walking, and SupplyChain-Router on a retro turntable while each project's introduction appears on the display." />
 </p>

@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1oBNj0UhI0qWS9jzawqtpl-7D-s1oTbOz/view?usp=drivesdk"><img src="./assets/resume.svg" width="112" height="34" alt="Read my resume (PDF)" /></a>
+  <a href="https://drive.google.com/file/d/1KbBEhAImw7uqTZsv4I_Mfq5XwzONlkUh/view?usp=sharing"><img src="./assets/resume.svg" width="112" height="34" alt="Read my resume (PDF)" /></a>
   <a href="https://www.linkedin.com/in/chandan-m-81977032b/"><img src="./assets/linkedin.svg" width="114" height="34" alt="Connect on LinkedIn" /></a>
   <a href="mailto:chandankushal1520@gmail.com"><img src="./assets/email.svg" width="98" height="34" alt="Send me an email" /></a>
 </p>
@@ -79,5 +79,5 @@ My projects bring together **AI, practical backend logic, and clean interfaces**
 
 <p align="center">
   <b>Hiring an AI/ML or full-stack intern from January 2027?</b><br />
-  <a href="mailto:chandankushal1520@gmail.com">Email me</a> · <a href="https://drive.google.com/file/d/1oBNj0UhI0qWS9jzawqtpl-7D-s1oTbOz/view?usp=drivesdk">Read my resume</a>
+  <a href="mailto:chandankushal1520@gmail.com">Email me</a> · <a href="https://drive.google.com/file/d/1KbBEhAImw7uqTZsv4I_Mfq5XwzONlkUh/view?usp=sharing">Read my resume</a>
 </p>

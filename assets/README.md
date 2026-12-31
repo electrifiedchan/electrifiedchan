@@ -16,7 +16,7 @@ Each GIF has a matching `<name>-static.png` for reduced-motion viewing. These ra
 | --- | --- | ---: | ---: | --- | ---: | ---: |
 | `sunset-cover.gif` (light mode) | 832 × 192 | 120 | 14.4 s | 4 / 128 | 294.93 | 7.00 |
 | `sunset-cover-night.gif` (dark mode) | 832 × 192 | 120 | 14.4 s | 4 / 128 | 294.94 | 6.70 |
-| `solar-system.gif` | 832 × 380 | 180 | 21.6 s | 4 / 128 | 692.47 | 8.28 |
+| `solar-system.gif` | 832 × 380 | 180 | 21.6 s | 4 / 128 | 751.93 | 10.33 |
 | `project-aquarium.gif` | 832 × 416 | 240 | 28.8 s | 16 / 192 | 2031.69 | 23.67 |
 
 Sizes use 1 KiB = 1024 bytes. All GIFs fit the 2 MiB / 2048 KiB per-file budget; the reef has 16.31 KiB of headroom. Rebuilding after future art edits may change these sizes.
@@ -29,7 +29,7 @@ Orange clouds with depth-dependent drift, six-cycle reflection ripples, five-cyc
 
 ### Solar-system skills scene
 
-The CH mark is rendered from the checked-in `avatar-source.png`, which remains a required build input. The two innermost planets complete two revolutions per loop (10.8 seconds each); the outer four complete one (21.6 seconds). An irregular, seeded asteroid belt rotates once per loop. The comet has a gently twinkling four-point glare, completing eight sparkle cycles per loop, and a growing/shrinking trail. Near/far planets change size and highlight tint. Sun convection uses four/six cycles, the corona uses six, and stars use one/two/three. The scene title is drawn at scale 2.
+The CH mark is rendered from the checked-in `avatar-source.png`, which remains a required build input. Seven planets are tools from the featured projects. AI / ML tools (Python, PyTorch, OpenCV, MediaPipe) orbit inside the asteroid belt on cyan-tinted rings; app frameworks (FastAPI, Next.js, LiveKit) orbit outside it on violet-tinted rings, and the legend is grouped the same way. Python completes three revolutions per loop, PyTorch and OpenCV two, and the rest one. Planets on the far half of their orbit pass behind the sun. FastAPI has a ring and LiveKit a small moon (six orbits per loop) that dims behind it. A static, ordered-dithered violet haze sits in two corners. Colours follow the record rack (`#0b1122` background, `#2c3555` frame). An irregular, seeded asteroid belt rotates once per loop. The comet has a gently twinkling four-point glare, completing eight sparkle cycles per loop, and a growing/shrinking trail. Near/far planets change size and highlight tint. Sun convection uses four/six cycles, the corona uses six, and stars use one/two/three. The scene title is drawn at scale 2.
 
 ### Project reef (archived)
 

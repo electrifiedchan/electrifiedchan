@@ -1,4 +1,4 @@
-"""Build the slim sunset-lake cover (light and dark versions) and the archived project reef.
+"""Build the slim sunset-lake cover in its light and dark versions.
 
 Run from the repository root: python scripts/build_pixel_worlds.py
 Visual references and asset credits are recorded in docs/PROFILE_DESIGN.md.
@@ -12,7 +12,6 @@ from functools import partial
 from PIL import Image
 
 from build_profile_art import ASSETS
-from reef_scene import REEF_FRAMES, aquarium
 from sunset_scene import COVER_FRAMES, sunset
 
 
@@ -36,7 +35,7 @@ def export(name: str, renderer, count: int = FRAMES, *, samples: int = 4, colors
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scene", choices=("all", "cover", "aquarium"), default="all")
+    parser.add_argument("--scene", choices=("all", "cover"), default="all")
     args = parser.parse_args()
     ASSETS.mkdir(exist_ok=True)
     if args.scene in ("all", "cover"):
@@ -44,5 +43,3 @@ if __name__ == "__main__":
         # <picture> element picks one by GitHub theme.
         export("sunset-cover", sunset, COVER_FRAMES, samples=4, colors=128)
         export("sunset-cover-night", partial(sunset, night_palette=True), COVER_FRAMES, samples=4, colors=128)
-    if args.scene in ("all", "aquarium"):
-        export("project-aquarium", aquarium, REEF_FRAMES, samples=16, colors=192)

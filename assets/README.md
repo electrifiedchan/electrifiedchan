@@ -10,16 +10,15 @@
 
 ## Raster scene assets
 
-Each GIF has a matching `<name>-static.png` for reduced-motion viewing. These raster scenes use **120 ms per frame** (the solar system uses 140 ms, for calmer orbits), two-times nearest-neighbor enlargement, and integer animation cycles. The reef assets below are archived; the README now displays the record rack instead.
+Each GIF has a matching `<name>-static.png` for reduced-motion viewing. These raster scenes use **120 ms per frame** (the solar system uses 140 ms, for calmer orbits), two-times nearest-neighbor enlargement, and integer animation cycles.
 
 | Asset | Dimensions | Frames | Loop | Palette samples / colors | GIF KiB | Static PNG KiB |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
 | `sunset-cover.gif` (light mode) | 832 × 192 | 120 | 14.4 s | 4 / 128 | 294.93 | 7.00 |
 | `sunset-cover-night.gif` (dark mode) | 832 × 192 | 120 | 14.4 s | 4 / 128 | 294.94 | 6.70 |
 | `solar-system.gif` | 832 × 380 | 360 | 50.4 s | 4 / 128 | 1237.39 | 9.93 |
-| `project-aquarium.gif` | 832 × 416 | 240 | 28.8 s | 16 / 192 | 2031.69 | 23.67 |
 
-Sizes use 1 KiB = 1024 bytes. All GIFs fit the 2 MiB / 2048 KiB per-file budget; the reef has 16.31 KiB of headroom. Rebuilding after future art edits may change these sizes.
+Sizes use 1 KiB = 1024 bytes. All GIFs fit the 2 MiB / 2048 KiB per-file budget. Rebuilding after future art edits may change these sizes.
 
 ### Sunset cover
 
@@ -31,21 +30,6 @@ Orange clouds with depth-dependent drift, six-cycle reflection ripples, five-cyc
 
 The CH mark is rendered from the checked-in `avatar-source.png`, which remains a required build input. Each of the seven planets is a tool from the featured projects, drawn as the real planet in the same position from the sun: Python, PyTorch, OpenCV and MediaPipe are Mercury, Venus, Earth and Mars inside the asteroid belt (AI / ML, cyan-tinted rings), and FastAPI, Next.js and LiveKit are Jupiter, Saturn and Uranus outside it (apps, violet-tinted rings); the legend is grouped the same way. Speeds follow Kepler's third law: all orbits share one plane tilted toward the viewer (ry/rx = 0.36), and a planet making n whole revolutions per 50.4-second loop sits at rx = 186 n^(-2/3) source pixels, so Mercury laps the sun ten times (5 s each), Venus seven, Earth five, Mars four, Jupiter three, Saturn two and Uranus once. The belt between Mars and Jupiter shears: rocks inside its middle make four revolutions per loop and rocks outside it three. Far-half planets pass behind the sun. The small rocky planets are plain dots; the giants are lit from the sun's side, with Jupiter's bands and turning red spot, Saturn's rings, and Uranus's pale band. Dotted moons: one for Earth, Jupiter's four large moons (24, 12, 6 and 3 orbits per loop, like the Io-Europa-Ganymede 1:2:4 resonance), and Titan for Saturn; each moon dims behind its planet. A static, ordered-dithered violet haze sits in two corners. Colours follow the record rack (`#0b1122` background, `#2c3555` frame). Sizes are not to scale. The comet has a gently twinkling four-point glare, completing eight sparkle cycles per loop, and a growing/shrinking trail. Near/far planets change size and highlight tint. Sun convection uses four/six cycles, the corona uses six, and stars use one/two/three. The scene title is drawn at scale 2.
 
-### Project reef (archived)
-
-The reef's fish and legend show the earlier project lineup and have not been regenerated.
-
-| Project | Fish | Fin cycles per loop |
-| --- | --- | ---: |
-| G.U.A.R.D. | Blue puffer | 32 |
-| GitReal | Purple striped reef fish | 40 |
-| TeamTruth | Mint tetra school | 48 |
-| ExamHub | Orange clownfish | 40 |
-
-Fish enter and exit beyond either edge. Background kelp uses three cycles at amplitude 4; foreground kelp uses four at amplitude 6. Crab steps settle at turnarounds. Eight bubbles originate at the anchor, hull, or sponges; twelve follow ambient paths. The chain extends from the top edge to the anchor ring.
-
-The puffer inflates by up to four source pixels for ten frames when the school first passes it, centered on frame 58. Twelve subtle caustic flecks use existing sand colors and complete four cycles. A real-text legend below the image complements the scale-2 title and the image's small color key.
-
 ## Rebuilding
 
 Run from the repository root with Python 3.10+ and **Pillow==12.3.0**:
@@ -53,7 +37,6 @@ Run from the repository root with Python 3.10+ and **Pillow==12.3.0**:
 ```sh
 python -m pip install -r scripts/requirements.txt
 python scripts/build_pixel_worlds.py --scene cover
-python scripts/build_pixel_worlds.py --scene aquarium
 python scripts/build_profile_art.py
 ```
 
@@ -61,7 +44,7 @@ The normal build reuses local avatar and icon inputs. `--refresh-icons` is an op
 
 ## Social and technology icons
 
-- `resume.svg`, `linkedin.svg`, `email.svg` — local branded buttons used in the README. The resume icon is Lucide's `file-text` (ISC license). `github.svg` is kept but no longer used.
+- `resume.svg`, `linkedin.svg`, `email.svg` — local branded buttons used in the README. The resume icon is Lucide's `file-text` (ISC license).
 - `stack-ai.svg`, `stack-backend.svg`, `stack-frontend.svg` — locally cached technology-logo strips, shown as labelled AI / ML, Backend & data, and Frontend & tools rows. Tools without a Skill Icons tile (MediaPipe, YOLO, LiveKit and others) are listed in text below them.
 - Social paths: [Simple Icons v11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0), distributed under [CC0](https://github.com/simple-icons/simple-icons/blob/11.15.0/LICENSE.md).
 - `icon-rocket.svg`, `icon-wrench.svg` — section heading icons, drawn from [Lucide](https://lucide.dev) (ISC license).

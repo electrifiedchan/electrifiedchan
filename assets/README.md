@@ -14,7 +14,7 @@ Each GIF has a matching `<name>-static.png` for reduced-motion viewing. These ra
 
 | Asset | Dimensions | Frames | Loop | Palette samples / colors | GIF KiB | Static PNG KiB |
 | --- | --- | ---: | ---: | --- | ---: | ---: |
-| `sunset-cover.gif` | 832 × 288 | 120 | 14.4 s | 4 / 128 | 380.26 | 10.33 |
+| `sunset-cover.gif` | 832 × 192 | 120 | 14.4 s | 4 / 128 | 271.19 | 6.95 |
 | `solar-system.gif` | 832 × 380 | 180 | 21.6 s | 4 / 128 | 692.47 | 8.28 |
 | `project-aquarium.gif` | 832 × 416 | 240 | 28.8 s | 16 / 192 | 2031.69 | 23.67 |
 
@@ -59,7 +59,7 @@ The normal build reuses local avatar and icon inputs. `--refresh-icons` is an op
 ## Social and technology icons
 
 - `resume.svg`, `linkedin.svg`, `email.svg` — local branded buttons used in the README. The resume icon is Lucide's `file-text` (ISC license). `github.svg` is kept but no longer used.
-- `stack-web.svg`, `stack-data.svg` — locally cached technology-logo strips.
+- `stack-ai.svg`, `stack-backend.svg`, `stack-frontend.svg` — locally cached technology-logo strips, shown as labelled AI / ML, Backend & data, and Frontend & tools rows. Tools without a Skill Icons tile (MediaPipe, YOLO, LiveKit and others) are listed in text below them.
 - Social paths: [Simple Icons v11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0), distributed under [CC0](https://github.com/simple-icons/simple-icons/blob/11.15.0/LICENSE.md).
 - `icon-rocket.svg`, `icon-wrench.svg` — section heading icons, drawn from [Lucide](https://lucide.dev) (ISC license).
 - Tech tiles: [Skill Icons](https://github.com/tandpfun/skill-icons), with the included [MIT license](SKILL_ICONS_LICENSE.txt).

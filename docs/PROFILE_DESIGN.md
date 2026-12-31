@@ -2,7 +2,7 @@
 
 ## Direction
 
-The reading order is a wide sunset-lake cover, the centered typing introduction with a degree and availability line, resume, LinkedIn and email badges, four featured projects in a **three-column table** with demo links, the supplied animated record rack, a full-width solar system in **Tech stack**, tech-logo tiles, and a closing hiring call to action. Additional projects fold into a details section above the record rack.
+The reading order is a wide sunset-lake cover, the centered typing introduction with a degree and availability line, resume, LinkedIn and email badges, four featured projects in a **three-column table** with demo links, the supplied animated record rack, a full-width solar system in **Tech stack**, tech-logo tiles in labelled AI / ML, Backend & data, and Frontend & tools rows, and a closing hiring call to action. Additional projects fold into a details section above the record rack.
 
 The projects section directly embeds `assets/record-rack.svg` below the table: a hand plays records for G.U.A.R.D., Shiksha AI, Standing vs Walking, and SupplyChain-Router, and the display types an introduction for each one. The SVG shows no metrics. Its CSS handles reduced-motion viewing. The earlier aquarium and its fish legend have been replaced; reef build notes and measurements below describe archived artwork.
 
@@ -39,7 +39,7 @@ Fish travel across the full image and continue past its edges. An 84-source-pixe
 
 Fin rates are 32/40/48/40 cycles per loop. Kelp uses three background cycles and four foreground cycles, with stronger foreground sway. Crab leg amplitude follows its sideways speed. Eight bubbles rise from fixed props. The chain runs from the top edge to the anchor ring. The puffer briefly inflates when the school passes, and sparse four-cycle caustic flecks animate the sand. Titles use scale 2; a native HTML text legend beneath the reef remains readable on phones.
 
-The sunset has 120 frames and loops in 14.4 seconds at 832 × 288. The reef has 240 frames and loops in 28.8 seconds at 832 × 416. All three active scenes use 120 ms per frame, making playback about 17% slower than the original 100 ms timing. Both use two-times nearest-neighbor enlargement for the same pixel scale as the solar system. The build entry point is `scripts/build_pixel_worlds.py`; the cover is in `scripts/sunset_scene.py` and the reef's scene, sprites, props, and motion live in `scripts/reef_scene.py`.
+The sunset has 120 frames and loops in 14.4 seconds. It is drawn at 416 × 144 and cropped to a slim 832 × 192 banner (`CROP_TOP`, `CROP_ROWS` in `scripts/sunset_scene.py`). The reef has 240 frames and loops in 28.8 seconds at 832 × 416. All three active scenes use 120 ms per frame, making playback about 17% slower than the original 100 ms timing. Both use two-times nearest-neighbor enlargement for the same pixel scale as the solar system. The build entry point is `scripts/build_pixel_worlds.py`; the cover is in `scripts/sunset_scene.py` and the reef's scene, sprites, props, and motion live in `scripts/reef_scene.py`.
 
 ## Current build measurements
 
@@ -47,13 +47,13 @@ All frames were decoded and compared with fresh RGB renders using Pillow 12.3.0.
 
 | Scene | Frames | Palette samples / colors | GIF KiB | PNG KiB | p99.9 palette error |
 | --- | ---: | --- | ---: | ---: | ---: |
-| Sunset | 120 | 4 / 128 | 380.26 | 10.33 | 6 |
+| Sunset | 120 | 4 / 128 | 271.19 | 6.95 | 4 |
 | Solar system | 180 | 4 / 128 | 692.47 | 8.28 | 4 |
 | Reef | 240 | 16 / 192 | 2031.69 | 23.67 | 6 |
 
 | Scene | Last → first changed px | Median consecutive changed px | Consecutive range |
 | --- | ---: | ---: | --- |
-| Sunset | 1,724 | 3,912 | 1,460–9,292 |
+| Sunset | 1,040 | 2,216 | 700–4,876 |
 | Solar system | 5,716 | 6,176 | 5,540–7,200 |
 | Reef | 20,328 | 15,448 | 4,912–20,900 |
 

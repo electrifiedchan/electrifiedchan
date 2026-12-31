@@ -50,8 +50,9 @@ WORLDS = [
     ("SUPABASE", 177, 67, 7, ((101, 207, 155), (41, 116, 110), (180, 245, 182)), 1, 3.45),
 ]
 ICON_URLS = {
-    "stack-web.svg": "https://skillicons.dev/icons?i=python,ts,js,react,nextjs,nodejs&perline=6",
-    "stack-data.svg": "https://skillicons.dev/icons?i=fastapi,flask,supabase,sqlite,mongodb,git&perline=6",
+    "stack-ai.svg": "https://skillicons.dev/icons?i=python,pytorch,opencv,sklearn&perline=4",
+    "stack-backend.svg": "https://skillicons.dev/icons?i=fastapi,flask,nodejs,sqlite,supabase,mongodb&perline=6",
+    "stack-frontend.svg": "https://skillicons.dev/icons?i=ts,js,react,nextjs,docker,git&perline=6",
 }
 
 

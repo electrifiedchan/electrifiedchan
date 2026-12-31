@@ -9,6 +9,9 @@ from PIL import Image, ImageDraw
 
 WIDTH, HEIGHT, SCALE = 416, 144, 2
 COVER_FRAMES = 120
+# The scene is drawn at full height, then cropped to a slim banner (832 x 192 after scaling)
+# that keeps the sun, clouds, birds, shoreline and the top of the reflection.
+CROP_TOP, CROP_ROWS = 24, 96
 
 
 def mix(a, b, t):
@@ -141,4 +144,5 @@ def sunset(frame):
         x, y = lead_x + dx, lead_y + dy
         wing_y = y if flap_up else y + 2
         d.line((x - 3, wing_y, x, y + 1, x + 3, wing_y), fill=ink)
-    return image.resize((WIDTH * SCALE, HEIGHT * SCALE), Image.Resampling.NEAREST)
+    banner = image.crop((0, CROP_TOP, WIDTH, CROP_TOP + CROP_ROWS))
+    return banner.resize((WIDTH * SCALE, CROP_ROWS * SCALE), Image.Resampling.NEAREST)

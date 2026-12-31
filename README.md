@@ -54,14 +54,20 @@ My projects bring together **AI, practical backend logic, and clean interfaces**
 </p>
 
 <p align="center">
-  <img src="./assets/stack-web.svg" width="328" alt="Python, TypeScript, JavaScript, React, Next.js, and Node.js" />
+  <sub><b>AI / ML</b></sub><br />
+  <img src="./assets/stack-ai.svg" width="216" alt="Python, PyTorch, OpenCV, and scikit-learn" />
 </p>
 <p align="center">
-  <img src="./assets/stack-data.svg" width="328" alt="FastAPI, Flask, Supabase, SQLite, MongoDB, and Git" />
+  <sub><b>Backend &amp; data</b></sub><br />
+  <img src="./assets/stack-backend.svg" width="328" alt="FastAPI, Flask, Node.js, SQLite, Supabase, and MongoDB" />
+</p>
+<p align="center">
+  <sub><b>Frontend &amp; tools</b></sub><br />
+  <img src="./assets/stack-frontend.svg" width="328" alt="TypeScript, JavaScript, React, Next.js, Docker, and Git" />
 </p>
 
 <p align="center">
-  <sub>Also working with React Native · Pandas · scikit-learn · MediaPipe</sub>
+  <sub>Also in my projects: MediaPipe · YOLO · ByteTrack · LiveKit · Deepgram · Murf · Groq · Ollama · Gemini · React Native · Pandas</sub>
 </p>
 
 ---

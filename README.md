@@ -34,7 +34,7 @@ My projects bring together **AI, practical backend logic, and clean interfaces**
 | :--- | :--- | :--- |
 | **[G.U.A.R.D.](https://github.com/electrifiedchan/guard-ai-interview-coach)**<br /><sub>Vision AI · [Demo](https://drive.google.com/file/d/1AAnBqPbVXBfUxuOiBYOkfzNdNjHBr_UK/view?usp=sharing)</sub> | Resume-aware practice interviews, on-device gaze tracking, and replay. | `Next.js` `FastAPI` `MediaPipe` |
 | **[Shiksha AI](https://github.com/electrifiedchan/murf_falcon)**<br /><sub>Voice AI · [Demo](https://drive.google.com/file/d/1aTP9nuooXPy8UMowH7Rer-EHZZOZS5oM/view?usp=sharing)</sub> | Multilingual voice tutor with grammar checks and a maths agent. | `LiveKit` `Deepgram` `Murf Falcon` |
-| **[Standing vs Walking](https://github.com/electrifiedchan/standing-walking-classifier)**<br /><sub>Computer vision · [Demo](https://drive.google.com/file/d/1sfDRaESpmkFsHEOlf9Vuq0d4xlMe_IwA/view?usp=sharing)</sub> | Labels people in video as standing or walking; caught a dataset shortcut. | `YOLO26-pose` `ByteTrack` `PyTorch` |
+| **[Standing vs Walking](https://github.com/electrifiedchan/standing-walking-classifier)**<br /><sub>Computer vision · [Demo](https://drive.google.com/file/d/1ZypVCNfIoJ5k703SEDmeSAN8KANdd0_J/view?usp=sharing)</sub> | Labels people in video as standing or walking; caught a dataset shortcut. | `YOLO26-pose` `ByteTrack` `PyTorch` |
 | **[SupplyChain-Router](https://github.com/electrifiedchan/SupplyChain-Router)**<br /><sub>AI agents · [Demo](https://huggingface.co/spaces/electrifiedchan/disaster-relief-logistics)</sub> | Disaster-relief helicopter routing where the LLM only picks legal moves. | `Python` `Pydantic` `Llama 3.3 70B` |
 
 <details>
